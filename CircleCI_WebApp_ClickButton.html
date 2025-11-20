@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Text Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        #textDisplay {
+            font-size: 24px;
+            margin: 30px 0;
+            min-height: 100px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Random Text Generator</h1>
+        <div id="textDisplay">Click the button to generate new text!</div>
+        <button onclick="generateNewText()">Generate New Text</button>
+    </div>
+
+    <script>
+        // Array of interesting texts to display
+        const texts = [
+            "I would love to work for CircleCi.",
+            "I've got 3 guitars and my favorite is my Les Paul.",
+            "Lets go WARRIORS!!",
+            "Lets go 49ers!!!",
+            "Speed only matters when you know where you are going.",
+            "Taylor Swift got a new song called OPALITE.",
+            "The only way to learn faster is to keep all the tickets and learn from them.",
+            "Thanksgiving is almost here.",
+            "Coffee?",
+            "It's more fun in the Philippines."
+        ];
+
+        function generateNewText() {
+            // Get a random text from the array
+            const randomIndex = Math.floor(Math.random() * texts.length);
+            const newText = texts[randomIndex];
+            
+            // Update the display
+            document.getElementById('textDisplay').textContent = newText;
+            
+            // Optional: Add a nice animation
+            const display = document.getElementById('textDisplay');
+            display.style.opacity = '0';
+            setTimeout(() => {
+                display.style.opacity = '1';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
